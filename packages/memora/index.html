@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./src/styles/base.css">
     <link rel="stylesheet" href="./src/styles/simulation.css">
     <link rel="stylesheet" href="./src/styles/comparison.css">
+    <link rel="stylesheet" href="./src/styles/policy-comparison.css">
   </head>
   <body>
     <a class="skip-link" href="#configurar">Ir para a configuração</a>
@@ -118,7 +119,7 @@
                 <div class="information-card"><output id="offset-value" aria-labelledby="offset-label">—</output><span id="offset-label">Deslocamento indisponível</span></div>
               </div>
             </section>
-            <div class="sequence-actions"><button type="submit" id="prepare-input" disabled>Iniciar simulação</button></div>
+            <div class="sequence-actions"><button type="submit" id="prepare-input" disabled>Iniciar simulação</button><button type="button" id="compare-policies" disabled title="Requer uma configuração válida com mais de uma via por conjunto">Comparar FIFO e LRU</button></div>
             <div class="information-note"><span class="ring-symbol" aria-hidden="true"><img id="note-ring" src="./src/assets/information-ring.svg" alt=""><span id="note-symbol">i</span></span><p id="note-text">As interrogações abrem ajuda contextual sem tirar você desta etapa</p></div>
           </div>
           <p class="sr-only" id="action-status" role="status" aria-live="polite"></p>
@@ -189,6 +190,38 @@
             <section id="access-details" class="access-details" aria-labelledby="access-details-heading"><h3 id="access-details-heading">Passo a passo do acesso</h3><p id="access-details-empty">Inicie a simulação para acompanhar a decomposição, a consulta e a decisão da cache.</p><div id="access-binary" class="access-binary" aria-label="Endereço binário dividido em campos"></div><ol id="access-detail-steps"></ol></section>
           </section>
         </div>
+      </section>
+      <section id="policy-comparison-screen" aria-labelledby="policy-comparison-title" hidden>
+        <div class="intro">
+          <div><h1 id="policy-comparison-title" tabindex="-1">Comparar FIFO e LRU</h1><p>Mesma configuração e sequência, duas caches inicialmente vazias.</p></div>
+          <button type="button" id="back-to-configuration">Voltar à configuração</button>
+        </div>
+        <div class="policy-totals">
+          <section class="panel" aria-labelledby="fifo-heading">
+            <div class="panel-heading"><div><h2 id="fifo-heading">FIFO</h2><p>Substitui o bloco que entrou primeiro.</p></div></div>
+            <dl class="simulation-metrics policy-metrics">
+              <div class="metric-hit"><dt>Acertos</dt><dd id="fifo-hits"></dd></div>
+              <div class="metric-miss"><dt>Faltas</dt><dd id="fifo-misses"></dd></div>
+            </dl>
+          </section>
+          <section class="panel" aria-labelledby="lru-heading">
+            <div class="panel-heading"><div><h2 id="lru-heading">LRU</h2><p>Substitui o bloco usado há mais tempo.</p></div></div>
+            <dl class="simulation-metrics policy-metrics">
+              <div class="metric-hit"><dt>Acertos</dt><dd id="lru-hits"></dd></div>
+              <div class="metric-miss"><dt>Faltas</dt><dd id="lru-misses"></dd></div>
+            </dl>
+          </section>
+        </div>
+        <section class="panel policy-history" aria-labelledby="policy-history-heading">
+          <div class="panel-heading"><div><h2 id="policy-history-heading">Comparação por acesso</h2><p id="policy-comparison-detail"></p><p>O bloco removido é identificado pelo seu número na memória principal. “—” indica que não houve substituição.</p></div></div>
+          <div class="table-scroll policy-table-scroll" tabindex="0" role="region" aria-label="Resultados FIFO e LRU por acesso">
+            <table id="policy-comparison-table">
+              <caption class="sr-only">Resultados e blocos removidos por política, na ordem dos acessos</caption>
+              <thead><tr><th scope="col">Acesso</th><th scope="col">Endereço</th><th scope="col">FIFO: resultado</th><th scope="col">FIFO: bloco removido</th><th scope="col">LRU: resultado</th><th scope="col">LRU: bloco removido</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
       </section>
       <footer class="attribution">Baseado no <a href="https://github.com/leo150250/simuladorCache" target="_blank" rel="noopener noreferrer">simulador educacional de memória cache Beto</a>, de Leandro Gabriel e colaboradores · Licença MIT</footer>
     </main>

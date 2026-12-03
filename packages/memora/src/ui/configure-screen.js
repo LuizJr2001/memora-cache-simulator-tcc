@@ -7,7 +7,7 @@ import { openAddressEditor } from './address-editor.js';
 const number = value => new Intl.NumberFormat('pt-BR').format(value);
 const bits = value => `${value} ${value === 1 ? 'bit' : 'bits'}`;
 
-export function mountConfigureScreen(document, { random = Math.random, onPrepared = () => {}, onInvalidated = () => {}, sideSheet } = {}) {
+export function mountConfigureScreen(document, { random = Math.random, onPrepared = () => {}, onInvalidated = () => {}, onCompare = () => {}, sideSheet } = {}) {
   const byId = id => document.getElementById(id);
   const form = byId('configure-form');
   const sheet = sideSheet ?? createSideSheet(document);
@@ -103,6 +103,7 @@ export function mountConfigureScreen(document, { random = Math.random, onPrepare
     sequenceFeedback.tabIndex = showSequenceErrors ? 0 : -1;
     errorSummary.textContent = errorCount ? `⚠ ${errorCount} ${errorCount === 1 ? 'erro impede' : 'erros impedem'} a simulação — revise os campos indicados` : '';
     byId('prepare-input').disabled = !view.canStart;
+    byId('compare-policies').disabled = !view.canCompare;
     byId('open-generator').disabled = !parameters.ok;
 
     setText('configuration-status', !parameters.ok ? 'Configuração com erros' : view.preparedInput ?
@@ -157,6 +158,10 @@ export function mountConfigureScreen(document, { random = Math.random, onPrepare
         setText('action-status', 'Sequência atualizada pelo editor em blocos');
       },
     });
+  });
+  byId('compare-policies').addEventListener('click', () => {
+    const input = controller.prepareComparison();
+    if (input) onCompare(input);
   });
   form.addEventListener('submit', event => {
     event.preventDefault(); sequenceEdited = true;

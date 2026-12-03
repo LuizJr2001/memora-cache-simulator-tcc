@@ -1,0 +1,34 @@
+/* A comparação é uma ação paralela à simulação, não uma terceira etapa obrigatória. */
+.sequence-actions { gap: 8px; }
+.sequence-actions > button { flex: 1 1 0; min-width: 0; }
+.sequence-actions #prepare-input { width: auto; }
+#compare-policies { padding-inline: 8px; text-align: center; }
+@media (min-width: 801px) and (max-width: 1050px) {
+  .sequence-actions > button { font-size: 12px; padding-inline: 6px; }
+}
+@media (max-width: 480px) {
+  .sequence-actions { flex-direction: column; }
+  .sequence-actions > button { flex: none; width: 100%; }
+  .sequence-actions #prepare-input { width: 100%; }
+}
+
+#policy-comparison-screen { min-width: 0; flex: 1 1 auto; }
+.policy-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.policy-metrics.simulation-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.policy-history { margin-top: 12px; }
+.policy-table-scroll { max-height: 52vh; margin-top: 12px; }
+#policy-comparison-table { width: 100%; min-width: 540px; border-collapse: collapse; font-size: 13px; }
+#policy-comparison-table th, #policy-comparison-table td {
+  padding: 8px 10px; text-align: left; border: 1px solid var(--sds-color-border-default-default);
+  overflow-wrap: anywhere;
+}
+#policy-comparison-table th { position: sticky; top: 0; background: var(--memora-info-background); }
+#policy-comparison-table .policy-hit { background: var(--memora-hit-background); color: var(--memora-hit-text); font-weight: 600; }
+#policy-comparison-table .policy-miss { background: var(--memora-miss-background); color: var(--memora-miss-text); font-weight: 600; }
+@media (max-width: 480px) {
+  .policy-totals { gap: 8px; }
+  .policy-totals .panel { padding: 10px; }
+  .policy-totals .panel-heading { min-height: 80px; }
+  .policy-metrics.simulation-metrics { gap: 4px; }
+  .policy-metrics.simulation-metrics > div { padding-inline: 4px; }
+}
