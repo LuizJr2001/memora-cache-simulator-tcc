@@ -106,3 +106,37 @@
 @media (max-width: 1700px) { .analysis-snapshots { grid-template-columns: 1fr; } }
 @media (max-width: 800px) { .cache-comparison[open] { max-height: 65dvh; } }
 @media (max-width: 480px) { .analysis-blocks { grid-template-columns: 1fr; } }
+
+
+/* Comparação independente de políticas, sem modificar o fluxo de simulação. */
+.sequence-actions { gap: 8px; }
+.sequence-actions #prepare-input, .sequence-actions #compare-policies {
+  flex: 1 1 0; width: auto; min-width: 0; padding-inline: 10px;
+}
+button.policy-secondary { background: white; color: var(--sds-color-background-brand-default); border-color: var(--sds-color-background-brand-default); }
+button.policy-secondary:hover:not(:disabled) { background: #eeeaf5; color: var(--memora-action-active); }
+.policy-comparison-screen { display: grid; gap: 16px; }
+.policy-description { font-size: 13px; line-height: 1.5; margin-top: 8px; color: var(--memora-text-on-page-secondary); overflow-wrap: anywhere; }
+.policy-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.policy-total { gap: 8px; justify-content: flex-start; }
+.policy-total h3 { font-size: 18px; }
+.policy-total p { font-size: 12px; line-height: 1.5; }
+.policy-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: auto; }
+.policy-counts div { display: grid; gap: 4px; }
+.policy-counts output { font-size: 24px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.policy-table-scroll { overflow: auto; max-height: 55vh; margin-top: 16px; }
+.policy-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 540px; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
+.policy-table th, .policy-table td { padding: 10px 8px; border-bottom: 1px solid var(--sds-color-border-default-default); }
+.policy-table thead { position: sticky; top: 0; background: #f5f5f5; z-index: 1; }
+.policy-table tbody tr:nth-child(even) { background: #fafafa; }
+.policy-table tbody tr.policy-difference { background: var(--memora-info-background); }
+.policy-table td:nth-child(3), .policy-table td:nth-child(5) { font-weight: 600; }
+@media (max-width: 800px) {
+  .sequence-actions { flex-direction: column; }
+  .sequence-actions #prepare-input, .sequence-actions #compare-policies { flex: auto; width: 100%; }
+  .policy-comparison-screen .intro { align-items: stretch; }
+  .policy-table-scroll { max-height: 60vh; }
+}
+@media (max-width: 380px) {
+  .policy-counts { grid-template-columns: 1fr; }
+}

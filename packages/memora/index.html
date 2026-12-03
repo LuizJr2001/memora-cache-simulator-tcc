@@ -118,13 +118,47 @@
                 <div class="information-card"><output id="offset-value" aria-labelledby="offset-label">—</output><span id="offset-label">Deslocamento indisponível</span></div>
               </div>
             </section>
-            <div class="sequence-actions"><button type="submit" id="prepare-input" disabled>Iniciar simulação</button></div>
+            <div class="sequence-actions"><button type="submit" id="prepare-input" disabled>Iniciar simulação</button><button type="button" id="compare-policies" class="policy-secondary" disabled title="Requer configuração válida com mais de uma via por conjunto">Comparar FIFO e LRU</button></div>
             <div class="information-note"><span class="ring-symbol" aria-hidden="true"><img id="note-ring" src="./src/assets/information-ring.svg" alt=""><span id="note-symbol">i</span></span><p id="note-text">As interrogações abrem ajuda contextual sem tirar você desta etapa</p></div>
           </div>
           <p class="sr-only" id="action-status" role="status" aria-live="polite"></p>
         </section>
       </form>
       </div>
+      <section id="policy-comparison-screen" class="policy-comparison-screen" aria-labelledby="policy-comparison-title" hidden>
+        <div class="intro">
+          <div><h1 id="policy-comparison-title" tabindex="-1">Comparar FIFO e LRU</h1><p>Observe como a política de substituição altera o resultado dos mesmos acessos.</p></div>
+          <button type="button" id="policy-comparison-back" class="policy-secondary">Voltar à configuração</button>
+        </div>
+        <section class="panel" aria-labelledby="policy-summary-heading">
+          <h2 id="policy-summary-heading">Resultado da comparação</h2>
+          <p id="policy-configuration" class="policy-description"></p>
+          <div class="policy-totals">
+            <article class="information-card policy-total">
+              <h3>FIFO</h3><p>Substitui o bloco carregado há mais tempo.</p>
+              <div class="policy-counts"><div><output id="fifo-hits" class="success-text"></output><span>Acertos</span></div><div><output id="fifo-misses" class="error-text"></output><span>Faltas</span></div></div>
+            </article>
+            <article class="information-card policy-total">
+              <h3>LRU</h3><p>Substitui o bloco acessado há mais tempo.</p>
+              <div class="policy-counts"><div><output id="lru-hits" class="success-text"></output><span>Acertos</span></div><div><output id="lru-misses" class="error-text"></output><span>Faltas</span></div></div>
+            </article>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="policy-history-heading">
+          <h2 id="policy-history-heading">Comparação por acesso</h2>
+          <p class="policy-description">As duas caches começam vazias. O bloco removido aparece somente quando há substituição; “—” indica que não houve remoção. As linhas destacadas indicam diferenças entre as políticas.</p>
+          <div class="policy-table-scroll" tabindex="0" role="region" aria-label="Tabela de comparação por acesso">
+            <table class="policy-table">
+              <colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+              <thead>
+                <tr><th rowspan="2" scope="col">Acesso</th><th rowspan="2" scope="col">Endereço</th><th colspan="2" scope="colgroup">FIFO</th><th colspan="2" scope="colgroup">LRU</th></tr>
+                <tr><th scope="col">Resultado</th><th scope="col">Bloco removido</th><th scope="col">Resultado</th><th scope="col">Bloco removido</th></tr>
+              </thead>
+              <tbody id="policy-comparison-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
       <section id="simulation-screen" class="simulation-screen" role="tabpanel" aria-labelledby="tab-simulate" hidden>
         <div class="simulation-intro">
           <div><h1 id="simulation-title" tabindex="-1">Acompanhe a simulação</h1><p id="simulation-subtitle">Pronto para iniciar</p></div>
