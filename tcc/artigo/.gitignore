@@ -6,3 +6,6 @@
 *.log
 *.out
 main.pdf
+
+# Documento administrativo assinado (somente entrega privada).
+/documentos/folha-aprovacao.pdf

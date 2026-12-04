@@ -4,3 +4,6 @@ coverage/
 _site/
 
 
+
+# Pacote administrativo de entrega (não publicar).
+/tcc/tcc-entrega-privado.zip
