@@ -5,9 +5,11 @@ Esta seção apresenta as tecnologias e a organização da aplicação, seus pri
 
 \subsection{Tecnologias e organização da aplicação}
 
-O Memora é uma nova aplicação web com código próprio, desenvolvido a partir do Beto de Leandro Gabriel e colaboradores \cite{gabriel2022beto}. Os arquivos do Beto foram preservados no diretório \texttt{docs/} e o Memora foi implementado em \texttt{packages/memora/}, no mesmo repositório. O Memora é publicado como um site estático e carrega apenas seus próprios arquivos HTML, CSS e JavaScript durante a execução no navegador. A atribuição ao código original e a licença MIT foram preservadas \cite{mitlicense}.
+O Memora foi implementado como uma nova aplicação web no pacote \texttt{packages/memora/}. A interface, os controles da execução e a consulta ao histórico foram desenvolvidos para o Memora. A lógica da simulação reaproveita rotinas adaptadas do JavaScript do Beto, de Leandro Gabriel e colaboradores \cite{gabriel2022beto}. Os arquivos originais do Beto estão preservados em \texttt{docs/}, no mesmo repositório. O site publicado executa os arquivos HTML, CSS e JavaScript do pacote Memora. A atribuição ao Beto e a licença MIT foram preservadas \cite{mitlicense}.
 
-Foram adaptadas rotinas JavaScript de configuração, decomposição de endereços e execução do Beto para formar módulos de simulação separados da interface. O núcleo preserva os três mapeamentos e as políticas FIFO, LRU e aleatória. Entre as partes implementadas no Memora estão a interface de configuração, os controles da execução e o histórico que registra e compara os estados da cache antes e depois de cada acesso (Figura~\ref{fig:beto-memora}). A configuração, a cache e o histórico ficam na memória do navegador durante a execução.
+As rotinas de configuração, decomposição de endereços e execução do Beto foram adaptadas em módulos JavaScript separados da interface. O núcleo preserva os três mapeamentos e as políticas FIFO, LRU e aleatória. O Memora registra os estados da cache antes e depois de cada acesso para permitir a comparação no histórico (Figura~\ref{fig:beto-memora}). A configuração, a cache e o histórico ficam na memória do navegador durante a execução.
+
+O Codex, no modo Work do ChatGPT, gerou a maior parte do código do Memora, incluindo a adaptação do núcleo e a implementação da interface. O autor forneceu requisitos, critérios de aceitação, referências do Figma e arquivos do repositório, e verificou as entregas com testes. A Seção~\ref{sec:ia-desenvolvimento} detalha os modelos, as instruções e as alterações registradas no GitHub.
 
 O Memora\footnote{Disponível em: \url{https://luizjr2001.github.io/memora-cache-simulator-tcc/}.} e seu código-fonte\footnote{Disponível em: \url{https://github.com/LuizJr2001/memora-cache-simulator-tcc}.} estão disponíveis para consulta. O processo foi acompanhado por Kanban e registros de requisitos, decisões e alterações, de modo a relacionar os problemas às mudanças realizadas.
 
@@ -26,6 +28,7 @@ O Memora\footnote{Disponível em: \url{https://luizjr2001.github.io/memora-cache
 \end{figure}
 
 \subsection{Uso de inteligência artificial na prototipação e na geração do código}
+\label{sec:ia-desenvolvimento}
 
 A geração de código foi a principal forma de implementação do Memora. Segundo o relato do autor, o Codex, utilizado no modo Work do ChatGPT, gerou praticamente todo o código implementado para o Memora e preparou todos os \textit{pull requests} de seu desenvolvimento no GitHub. O autor utilizou o GPT-6.2 Sol nas tarefas de implementação e revisão de código e recorreu ao GPT-6.2 Astra em tarefas de nível mais alto, como planejamento e análise de decisões de projeto.
 
