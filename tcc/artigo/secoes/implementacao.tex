@@ -5,11 +5,11 @@ Esta seção apresenta as tecnologias e a organização da aplicação, seus pri
 
 \subsection{Tecnologias e organização da aplicação}
 
-O Memora foi implementado com HTML, CSS e JavaScript, a partir do código do Beto, de Leandro Gabriel e colaboradores \cite{gabriel2022beto}. HTML estrutura os elementos da interface, CSS define sua apresentação e JavaScript controla a configuração, a simulação e as interações. A aplicação executa no navegador e é disponibilizada como um site estático, sem exigir instalação pelo estudante. A licença MIT e a atribuição ao código de origem foram preservadas. Essa licença, também conhecida como X11, permite usar, modificar e distribuir o código mediante preservação do aviso de copyright e da licença \cite{mitlicense}.
+O Memora foi construído e publicado como uma nova aplicação web, com interface própria em HTML e CSS e lógica de simulação em JavaScript. A aplicação executa no navegador e é distribuída como um site estático. O código JavaScript do Beto, de Leandro Gabriel e colaboradores, serviu de ponto de partida para o núcleo da simulação \cite{gabriel2022beto}. A atribuição ao código original e a licença MIT foram preservadas \cite{mitlicense}.
 
-A configuração, a decomposição dos endereços e as rotinas de execução foram extraídas do código JavaScript do Beto e adaptadas em módulos independentes dos elementos da página. A interface do Memora envia os parâmetros e a sequência de endereços ao núcleo. Para cada acesso, o núcleo aplica as regras de mapeamento e substituição e registra os estados anterior e posterior da cache. A interface consulta esses registros para apresentar o histórico e a comparação (Figura~\ref{fig:beto-memora}).
+As rotinas de configuração, decomposição de endereços e execução foram adaptadas em módulos independentes dos elementos da página. O núcleo preserva o mapeamento direto, o totalmente associativo e o associativo por conjunto, além das políticas FIFO, LRU e aleatória. A cada acesso, o núcleo do Memora registra os estados da cache antes e depois da atualização. A aplicação mantém a configuração, a cache e o histórico na memória do navegador durante a execução. A interface foi desenvolvida para validar entradas, controlar a simulação e consultar os registros para explicar e comparar os estados de um acesso (Figura~\ref{fig:beto-memora}).
 
-Foram preservados os três mapeamentos e as políticas FIFO, LRU e aleatória já existentes no Beto. O desenvolvimento concentrou-se em validação, organização dos campos, explicações, visibilidade dos metadados e controle da execução. O Memora\footnote{Disponível em: \url{https://luizjr2001.github.io/memora-cache-simulator-tcc/}.} e seu código-fonte\footnote{Disponível em: \url{https://github.com/LuizJr2001/memora-cache-simulator-tcc}.} estão disponíveis para consulta. O processo foi acompanhado por Kanban e registros de requisitos, decisões e alterações, de modo a relacionar os problemas às mudanças realizadas.
+O Memora\footnote{Disponível em: \url{https://luizjr2001.github.io/memora-cache-simulator-tcc/}.} e seu código-fonte\footnote{Disponível em: \url{https://github.com/LuizJr2001/memora-cache-simulator-tcc}.} estão disponíveis para consulta. O processo foi acompanhado por Kanban e registros de requisitos, decisões e alterações, de modo a relacionar os problemas às mudanças realizadas.
 
 \begin{figure}[htbp]
 \centering
@@ -18,11 +18,18 @@ Foram preservados os três mapeamentos e as políticas FIFO, LRU e aleatória j�
 \node[bloco,fill=fundoMemora] (n) at (0,-2.1) {\textbf{Núcleo adaptado (Memora)}\\Cálculo por acesso, estatísticas e registro dos estados da cache};
 \node[bloco,fill=fundoMemora] (u) at (7,-2.1) {\textbf{Interface do Memora}\\Validação e ajuda na configuração, controles e revisão do histórico};
 \draw[seta] (b) -- node[right,font=\footnotesize]{adaptação} (n);
-\draw[seta] (n.east) -- (u.west);
+\draw[seta] (n.east) -- node[above,font=\footnotesize]{estados} (u.west);
 \end{tikzpicture}
-\caption{Origem do núcleo e apresentação dos estados no Memora.}
+\caption{Adaptação do código do Beto e organização do Memora.}
 \label{fig:beto-memora}
+\par\footnotesize Fonte: elaboração própria.
 \end{figure}
+
+\subsection{Apoio de inteligência artificial ao desenvolvimento}
+
+O autor utilizou ChatGPT e Codex, da OpenAI, para solicitar sugestões de implementação e de revisão de trechos do código. As solicitações descreviam a mudança desejada ou o trecho a revisar. As ferramentas devolviam propostas de código e de alterações, que o autor selecionava, adaptava e verificava com os testes da Seção~\ref{sec:verificacao}. Os registros identificam as ferramentas pelo nome e descrevem os tipos de solicitação e resposta. As versões dos modelos, as configurações de execução e o histórico integral das interações ficaram sem registro sistemático.
+
+Durante o uso do Memora, as explicações por acesso são produzidas por regras da aplicação a partir dos estados calculados pelo núcleo. A integração de um modelo de linguagem com o simulador é uma proposta de trabalho futuro.
 
 \subsection{Configuração e prevenção de erros}
 

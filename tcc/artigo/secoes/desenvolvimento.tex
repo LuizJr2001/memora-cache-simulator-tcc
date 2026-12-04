@@ -49,7 +49,7 @@ Bit de validade & \parcial & \tem & \tem & \tem & \tem & \parcial & \parcial & \
 Estado LRU visível & \nao & \tem & \nao & \tem & \parcial & \nao & \nao & \nao \\
 Decomposição do endereço & \parcial & \tem & \tem & \tem & \parcial & \parcial & \tem & \parcial \\
 Histórico/rastro por acesso & \parcial & \tem & \tem & \tem & \tem & \tem & \tem & \parcial \\
-Estatística/gráfico/exportação & \parcial & \parcial & \tem & \tem & \tem & \tem & \parcial & \parcial \\
+Estatísticas, gráficos e exportação & \parcial & \parcial & \tem & \tem & \tem & \tem & \parcial & \parcial \\
 \bottomrule
 \end{tabular}
 \par\footnotesize SMP: SMPCache; Python: Cache Simulator. \tem{}: identificado; \parcial{}: parcial/a confirmar; \nao{}: não identificado. O Memora apresenta totais de acertos e faltas. Gráficos e exportação permanecem como extensões futuras. Fonte: síntese da documentação das ferramentas e da implementação do Memora. As ferramentas externas são descritas na Seção~\ref{sec:relacionados}.
@@ -57,15 +57,14 @@ Estatística/gráfico/exportação & \parcial & \parcial & \tem & \tem & \tem & 
 
 O comparativo evidencia diferenças de finalidade. \textbf{Dinero IV} concentra-se na análise por rastros e não oferece interface gráfica; \textbf{Ripes} e \textbf{QtMips} articulam cache e execução de instruções. \textbf{ParaCache} reúne recursos de escrita em ambiente web, e \textbf{SMPCache} inclui coerência em multiprocessadores, mas não foi identificado código público dessas duas ferramentas. \textbf{Ripes}, por sua vez, combina recursos de análise com código aberto. Portanto, quantidade de funcionalidades e disponibilidade do código são dimensões distintas, que não permitem ordenar as ferramentas por uma única medida de qualidade.
 
-O \textbf{Beto} reúne os três mapeamentos fundamentais e políticas clássicas em uma interface web em português. Em comparação com os recursos identificados nas demais ferramentas, sua apresentação pode tornar mais explícitos os estados de validade, a recência e a explicação de cada acesso. Escrita, modificação e simulação multinível representam ampliações do modelo funcional, distintas de ajustes de interface.
-
-
-O \textbf{Beto} foi selecionado por combinar acesso web gratuito, interface em português, licença MIT e código disponível. Além disso, já implementava os mapeamentos e as políticas necessários ao recorte de um nível de cache. Essas características permitiram preservar a base funcional e concentrar o desenvolvimento nas dificuldades de organização, ajuda e interpretação dos estados. As operações de escrita e a simulação de múltiplos níveis foram tratadas como ampliações do modelo, distintas dos ajustes de usabilidade priorizados.
+O \textbf{Beto} foi selecionado como base por combinar acesso web gratuito, interface em português e código disponível sob licença MIT. Seus mapeamentos e políticas de substituição atendiam ao recorte didático de um nível de cache. A partir dessa base, o \textbf{Memora} tornou explícitos a validade das linhas, a recência em LRU e os estados da cache antes e depois de um acesso. O levantamento apresentado a seguir fundamenta a escolha desses recursos.
 
 \subsection{Levantamento e definição dos requisitos}
 \label{sec:resultados-levantamento}
 
-Com o intuito de definir quais melhorias seriam realizadas no Beto, foi elaborado um questionário, considerando a coleta de percepções e necessidades discutida por \citeonline{leitao2017qualitativos}, com perguntas sobre o perfil dos estudantes, dificuldades de configuração e interpretação, problemas de usabilidade, melhorias desejadas e utilidade percebida. O instrumento está no Apêndice~\ref{ap:levantamento-beto}, com os enunciados, tipos de pergunta e alternativas de resposta. O formulário ficou disponível durante quatro semanas e recebeu 13 respostas de alunos de Engenharia de Computação que cursavam ou já haviam cursado as disciplinas relacionadas ao conteúdo. Todos concordaram com a participação voluntária e o uso anonimizado dos registros.
+Para definir os requisitos do Memora, foi elaborado um questionário sobre o uso do Beto, seguindo a abordagem de coleta de percepções e necessidades discutida por \citeonline{leitao2017qualitativos}. As perguntas abordaram o perfil dos estudantes, dificuldades de configuração e interpretação, problemas de usabilidade, melhorias desejadas e utilidade percebida. O Apêndice~\ref{ap:levantamento-beto} apresenta os enunciados, tipos de pergunta e alternativas de resposta. O formulário ficou disponível durante quatro semanas e recebeu 13 respostas de estudantes de Engenharia de Computação que cursavam ou já haviam cursado as disciplinas relacionadas ao conteúdo.
+
+Os respondentes concordaram com a participação voluntária e com o uso anonimizado de suas respostas para fins acadêmicos. Os endereços de e-mail foram coletados exclusivamente para o contato posterior e o agendamento da avaliação do Memora após a implementação. Para anonimizar os dados do questionário, os e-mails e os carimbos individuais de data e hora foram removidos da base divulgada.
 
 \paragraph*{Perfil dos respondentes}
 A Figura~\ref{fig:levantamento-perfil} caracteriza os respondentes. A concentração em familiaridade intermediária ou avançada (12 de 13; 92,3\%) mostra que as dificuldades relatadas ocorreram em um grupo já exposto ao conteúdo, e não apenas entre iniciantes. A presença de estudantes em curso e de ex-alunos reúne experiências atuais e retrospectivas; essa composição deve ser considerada ao interpretar pedidos de ajuda e de explicações conceituais.
@@ -120,7 +119,7 @@ Outras sugestões incluíram manter os cabeçalhos do histórico visíveis duran
 
 \FloatBarrier
 \paragraph*{Utilidade percebida do Beto}
-A Figura~\ref{fig:levantamento-utilidade} apresenta a utilidade atribuída ao Beto para apoiar o entendimento de memória cache. Na escala de 1 a 4, valores maiores expressam maior utilidade percebida. A concentração das respostas nos dois valores superiores indica que os estudantes reconheciam valor na ferramenta, apesar das dificuldades relatadas. Esse resultado apoia a decisão de evoluir uma base já utilizada, preservando seus recursos de simulação e melhorando a interação. A apreciação de utilidade não corresponde a uma medida de aprendizagem.
+A Figura~\ref{fig:levantamento-utilidade} apresenta a utilidade atribuída ao Beto para apoiar o entendimento de memória cache. Na escala de 1 a 4, valores maiores expressam maior utilidade percebida. A concentração das respostas nos dois valores superiores indica que os estudantes reconheciam valor na ferramenta, apesar das dificuldades relatadas. O resultado apoiou o reaproveitamento de seus recursos de simulação como base para a construção do Memora.
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=.94\linewidth]{figuras/levantamento-utilidade.pdf}
@@ -137,10 +136,10 @@ Foram priorizadas a prevenção de configurações inválidas, a organização e
 
 A ordem de desenvolvimento partiu da configuração válida dos cenários, necessária para interpretar os resultados. Em seguida, foram organizados os campos e as explicações, que dão acesso às informações da simulação. A explicitação dos metadados e a revisão dos estados completaram esse fluxo. Assim, a ordem articula as necessidades relatadas às dependências entre as partes da ferramenta.
 
-As operações de leitura e escrita foram indicadas por sete estudantes (53,8\%) e o bit de modificação e políticas de escrita por oito (61,5\%). Sua implementação exigiria ampliar o modelo de operações e a atualização da memória principal, além da interface. Considerando o prazo do TCC e o objetivo de melhorar a experiência de uso da base existente, essa ampliação foi reservada para trabalhos futuros. O levantamento, portanto, orientou tanto as melhorias escolhidas quanto a explicitação das demandas que ficaram fora desta entrega.
+As operações de leitura e escrita foram indicadas por sete estudantes (53,8\%) e o bit de modificação e as políticas de escrita, por oito (61,5\%). Esses recursos exigiriam ampliar o modelo de operações e acrescentar a atualização da memória principal. Considerando o prazo do TCC e a prioridade dada à experiência de uso, a ampliação foi reservada para trabalhos futuros.
 
 \begingroup\small
-\begin{longtable}{@{}P{1.75cm}P{8cm}P{4.3cm}@{}}
+\begin{longtable}{@{}P{2.15cm}P{8cm}P{4.3cm}@{}}
 \caption{Prioridades definidas para o desenvolvimento do Memora.}\label{tab:escopo-memora}\\
 \toprule\textbf{Prioridade} & \textbf{Como estudante, quero\ldots} & \textbf{Evidência do levantamento}\\\midrule\endfirsthead
 \toprule\textbf{Prioridade} & \textbf{Como estudante, quero\ldots} & \textbf{Evidência do levantamento}\\\midrule\endhead
