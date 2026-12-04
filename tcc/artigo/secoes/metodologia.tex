@@ -1,7 +1,7 @@
 \section{Metodologia}
 \label{sec:metodo}
 
-Esta seção apresenta a metodologia adotada para analisar ferramentas de simulação, definir as melhorias e desenvolver e avaliar o Memora. O procedimento foi organizado em seis etapas, apresentadas na Figura~\ref{fig:etapas-metodo} e detalhadas a seguir. A organização da descrição metodológica e a relação entre requisitos, projeto, implementação e avaliação tomaram como referência os trabalhos de \citeonline{macedo2025medsimples} e \citeonline{chaves2026tutorandcoder}, respeitando as particularidades do ensino de memória cache.
+Esta seção apresenta a metodologia adotada para analisar simuladores, definir requisitos e desenvolver e avaliar o Memora. O procedimento foi organizado em seis etapas, apresentadas na Figura~\ref{fig:etapas-metodo} e detalhadas a seguir. A organização da descrição metodológica e a relação entre requisitos, projeto, implementação e avaliação tomaram como referência os trabalhos de \citeonline{macedo2025medsimples} e \citeonline{chaves2026tutorandcoder}, respeitando as particularidades do ensino de memória cache.
 
 \begin{figure}[!htbp]
 \centering
@@ -19,7 +19,7 @@ Esta seção apresenta a metodologia adotada para analisar ferramentas de simula
 \par\footnotesize Fonte: elaboração própria; organização metodológica apoiada em \citeonline{macedo2025medsimples} e \citeonline{chaves2026tutorandcoder}.
 \end{figure}
 
-Na primeira etapa, foram identificados e caracterizados simuladores relacionados à memória cache. A comparação considerou as formas de acesso, a disponibilidade de código, o idioma, a finalidade educacional e os recursos de simulação. Essa análise forneceu subsídios para escolher o Beto como base de evolução e distinguir melhorias de interface de ampliações do modelo simulado.
+Na primeira etapa, foram caracterizados simuladores de memória cache. A comparação considerou as formas de acesso, a disponibilidade de código, o idioma, a finalidade educacional e os recursos de simulação. A análise orientou a escolha do Beto como base para o Memora e a delimitação do modelo de cache.
 
 Na segunda etapa, foi elaborado e aplicado um questionário a estudantes de Engenharia de Computação, com o intuito de compreender dificuldades no uso do Beto e identificar melhorias consideradas relevantes. Foram analisados o perfil dos respondentes, as alternativas selecionadas e as respostas abertas. Esses resultados, em conjunto com os objetivos e o prazo do trabalho, orientaram a definição das prioridades de implementação.
 
@@ -27,6 +27,6 @@ Na terceira etapa, foi realizada uma inspeção qualitativa de usabilidade, orie
 
 Na quarta etapa, foram elaboradas representações das telas e de seus estados em um protótipo de alta fidelidade. A revisão das representações durante o projeto permite identificar necessidades de ajuste antes da implementação \cite{barbosa2010ihc}. O projeto foi revisado por docentes das áreas de Arquitetura de Computadores e de Interação Humano-Computador. Os comentários recebidos orientaram refinamentos na navegação, na diferenciação dos componentes e na apresentação das ajudas antes e durante a implementação.
 
-Na quinta etapa, o Memora foi implementado incrementalmente, preservando a base de simulação do Beto e reorganizando a interface. Foram desenvolvidos os fluxos de configuração, execução e revisão de acessos, acompanhados de testes da lógica de simulação e das interações. As principais tecnologias e decisões de implementação são apresentadas na Seção~\ref{sec:implementacao-memora}. O autor utilizou ChatGPT e Codex como apoio à geração e à revisão de trechos de código. Coube ao autor selecionar as sugestões incorporadas e verificar o comportamento da implementação por meio dos testes descritos na seção de implementação.
+Na quinta etapa, o Memora foi implementado incrementalmente. O autor adaptou rotinas de simulação do Beto e desenvolveu os fluxos de configuração, execução e revisão de acessos. ChatGPT e Codex apoiaram a geração e a revisão de trechos de código durante essa etapa. A Seção~\ref{sec:implementacao-memora} descreve como as sugestões foram incorporadas e verificadas.
 
 Na sexta etapa, foi realizada uma avaliação exploratória com estudantes por meio da observação de tarefas e de uma entrevista pós-teste, em consonância com procedimentos de avaliação de Interação Humano-Computador (IHC) \cite{barbosa2010ihc}. A entrevista reuniu perguntas abertas e apreciações segundo critérios de experiência de uso. A análise relacionou dificuldades observadas, comentários e respostas registradas para identificar possibilidades de melhoria.
