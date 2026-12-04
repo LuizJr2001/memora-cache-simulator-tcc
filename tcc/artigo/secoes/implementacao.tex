@@ -27,7 +27,13 @@ O Memora\footnote{Disponível em: \url{https://luizjr2001.github.io/memora-cache
 
 \subsection{Apoio de inteligência artificial ao desenvolvimento}
 
-O autor utilizou ChatGPT e Codex, da OpenAI, para solicitar sugestões de implementação e de revisão de trechos do código. As solicitações descreviam a mudança desejada ou o trecho a revisar. As ferramentas devolviam propostas de código e de alterações, que o autor selecionava, adaptava e verificava com os testes da Seção~\ref{sec:verificacao}. Os registros identificam as ferramentas pelo nome e descrevem os tipos de solicitação e resposta. As versões dos modelos, as configurações de execução e o histórico integral das interações ficaram sem registro sistemático.
+O autor utilizou ChatGPT e Codex, da OpenAI, para apoiar a implementação e a revisão de código. As solicitações em linguagem natural indicavam o comportamento esperado e forneciam como contexto os requisitos, o protótipo no Figma ou o código a alterar. As ferramentas propunham trechos de código e alterações nos arquivos. O autor selecionava e adaptava as propostas e verificava o comportamento incorporado com testes da lógica e da interface, conforme a Seção~\ref{sec:verificacao}.
+
+Na etapa Configurar, a solicitação retomou a especificação do protótipo e o núcleo de validação existente. Pediu-se que a nova interface aplicasse essas regras aos campos e à sequência de endereços e bloqueasse a preparação da simulação com dados inválidos. A alteração integrada conectou os campos ao núcleo e exibiu mensagens junto às entradas com erro.\footnote{Registro da implementação e dos testes: \href{https://github.com/LuizJr2001/memora-cache-simulator-tcc/pull/43}{pull request 43 do Memora}.}
+
+Em outro refinamento, a solicitação descreveu a repetição de informações entre Simular e Analisar e propôs trazer a comparação para o histórico. A alteração integrada passou a mostrar os estados anterior e posterior da cache dentro de Simular. A verificação incluiu a navegação entre acessos concluídos com preservação dos totais de acertos e faltas.\footnote{Registro da alteração e da verificação: \href{https://github.com/LuizJr2001/memora-cache-simulator-tcc/pull/60}{pull request 60 do Memora}.}
+
+Os registros recuperados documentam solicitações e alterações integradas, enquanto as versões dos modelos, os níveis de raciocínio e os demais parâmetros de execução ficaram sem registro sistemático por sessão.
 
 Durante o uso do Memora, as explicações por acesso são produzidas por regras da aplicação a partir dos estados calculados pelo núcleo. A integração de um modelo de linguagem com o simulador é uma proposta de trabalho futuro.
 
