@@ -118,7 +118,7 @@
                 <div class="information-card"><output id="offset-value" aria-labelledby="offset-label">—</output><span id="offset-label">Deslocamento indisponível</span></div>
               </div>
             </section>
-            <div class="sequence-actions"><button type="submit" id="prepare-input" disabled>Iniciar simulação</button></div>
+            <div class="sequence-actions"><button type="submit" id="prepare-input" disabled>Iniciar simulação</button><button type="button" id="compare-policies" disabled>Comparar FIFO e LRU</button></div>
             <div class="information-note"><span class="ring-symbol" aria-hidden="true"><img id="note-ring" src="./src/assets/information-ring.svg" alt=""><span id="note-symbol">i</span></span><p id="note-text">As interrogações abrem ajuda contextual sem tirar você desta etapa</p></div>
           </div>
           <p class="sr-only" id="action-status" role="status" aria-live="polite"></p>
@@ -191,6 +191,32 @@
         </div>
       </section>
       <footer class="attribution">Baseado no <a href="https://github.com/leo150250/simuladorCache" target="_blank" rel="noopener noreferrer">simulador educacional de memória cache Beto</a>, de Leandro Gabriel e colaboradores · Licença MIT</footer>
+      <section id="policy-comparison-screen" aria-labelledby="policy-comparison-title" hidden>
+        <div class="intro">
+          <div><h1 id="policy-comparison-title" tabindex="-1">Comparar FIFO e LRU</h1><p>Mesmos parâmetros e endereços, com caches inicialmente vazias e independentes.</p></div>
+          <button type="button" id="back-to-configuration">Voltar à configuração</button>
+        </div>
+        <div class="policy-totals">
+          <section class="panel" aria-labelledby="fifo-heading">
+            <h2 id="fifo-heading">FIFO</h2>
+            <p>Acertos: <strong id="fifo-hits"></strong> · Faltas: <strong id="fifo-misses"></strong></p>
+          </section>
+          <section class="panel" aria-labelledby="lru-heading">
+            <h2 id="lru-heading">LRU</h2>
+            <p>Acertos: <strong id="lru-hits"></strong> · Faltas: <strong id="lru-misses"></strong></p>
+          </section>
+        </div>
+        <section class="panel policy-history" aria-labelledby="policy-history-title">
+          <h2 id="policy-history-title">Resultados por acesso</h2>
+          <p>O traço indica que nenhum bloco foi removido.</p>
+          <div class="policy-table-scroll" role="region" aria-label="Tabela de comparação FIFO e LRU" tabindex="0">
+            <table id="policy-comparison-table">
+              <thead><tr><th scope="col">Acesso</th><th scope="col">Endereço</th><th scope="col">FIFO: resultado</th><th scope="col">FIFO: bloco removido</th><th scope="col">LRU: resultado</th><th scope="col">LRU: bloco removido</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
     </main>
     <dialog id="side-sheet" class="side-sheet" aria-labelledby="sheet-title">
       <div class="sheet-heading"><h2 id="sheet-title"></h2><button type="button" class="close-button" id="close-sheet" aria-label="Fechar ajuda" autofocus>×</button></div>

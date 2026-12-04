@@ -25,6 +25,7 @@ export function createConfigurationController({ random = Math.random, onPrepared
       raw: { ...raw }, sequence, preparedInput,
       parameters, addresses,
       canStart: parameters.ok && addresses.ok,
+      canCompare: parameters.ok && addresses.ok && configuration.ways > 1,
       waysEditable: raw.mapping === 'set-associative',
       replacementEditable: raw.mapping !== 'direct',
       // Estes estados apresentam as normalizações definidas pelo núcleo
@@ -65,6 +66,11 @@ export function createConfigurationController({ random = Math.random, onPrepared
         if (!(error instanceof RangeError)) throw error;
         return { ok: false, message: error.message };
       }
+    },
+    comparisonInput() {
+      if (!view().canCompare) return null;
+      const result = prepareSimulationInput(raw, sequence);
+      return result.ok ? result.input : null;
     },
     prepare() {
       preparedInput = null;
