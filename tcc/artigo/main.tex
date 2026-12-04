@@ -7,7 +7,7 @@
 \usepackage{indentfirst}
 \usepackage{graphicx,microtype,needspace,xurl,booktabs,array,longtable,ragged2e,enumitem}
 \usepackage[table]{xcolor}
-\usepackage{tikz,placeins}
+\usepackage{tikz,placeins,pdfpages}
 \usetikzlibrary{arrows.meta}
 \definecolor{violetaMemora}{HTML}{75609A}
 \definecolor{fundoMemora}{HTML}{F3F0F8}
@@ -264,6 +264,11 @@ Agradeço à professora Poliana Aparecida Corrêa de Oliveira pela orientação,
 \endgroup
 
 Registro o uso do ChatGPT (OpenAI) na organização e revisão da redação deste artigo, na elaboração do protótipo no Figma e na geração e revisão de código, testes e documentação do Memora. A Seção~\ref{sec:implementacao-memora} descreve o uso do Codex no modo Work do ChatGPT. As decisões de projeto, a interpretação dos dados e a responsabilidade pelo conteúdo e pelos resultados apresentados permanecem com o autor.
+
+% A folha assinada é fornecida apenas no pacote privado de entrega.
+\IfFileExists{documentos/folha-aprovacao.pdf}{%
+  \includepdf[pages=-,fitpaper=true,pagecommand={\thispagestyle{empty}}]{documentos/folha-aprovacao.pdf}%
+}{}
 
 \clearpage
 \appendix
