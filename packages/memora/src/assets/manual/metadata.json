@@ -1,5 +1,5 @@
 {
-  "revision": "833883527fa38c1de081e3d58d5cec987d9bb038",
+  "revision": "16d68566146f59161343f1bc17b4ce18584b88b2",
   "viewport": "1600x900",
   "browser": "Chromium / Playwright",
   "scenario": "EXAMPLE_CONFIGURATION + EXAMPLE_ADDRESSES; mapeamento por conjunto, 2 vias, LRU, 21 acessos",
